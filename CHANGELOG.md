@@ -4,6 +4,41 @@ All notable changes to `phil/scheduling-poll-bundle` will be documented in this 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-01
+
+### Added
+
+- The handler of `SendChosenDate` handles a Mailer transport past the limit of its own `rate_limiter`: it gives the
+  notice back and throws a `RecoverableMessageHandlingException` whose delay is the limiter's, also when Mailer's own
+  handler of `SendEmailMessage`, left unrouted, has wrapped it, for Messenger to send the mail again once the limiter
+  allows it. See [Closing](doc/closing.md#the-mail-and-its-icalendar-file).
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.4, the minor version of its main branch and no earlier
+  one, so that the package installs on its own beside that bundle.
+- The schedule `phil_scheduling_poll` is stateful by default: the bundle prepends `stateful: true` and
+  `process_only_last_missed_run: true` to `scheduler.schedules.phil_scheduling_poll` of Symfony 8.2, so that a worker
+  that restarts resumes where the last one stopped, sends a missed run once, and runs under the lock
+  `scheduler_phil_scheduling_poll` of `lock.factory` when that service exists. The application's own
+  `scheduler.schedules.phil_scheduling_poll` passes over these options; the doc says how to share the pool and the lock
+  between hosts.
+
+### Removed
+
+- `schedule.cache` and `schedule.lock_factory`, and the matching arguments of `SchedulingPollSchedule`:
+  `scheduler.schedules.phil_scheduling_poll` sets the pool and the lock of the schedule. The package no longer requires
+  `symfony/lock` and `symfony/cache-contracts`; `symfony/lock` is suggested for the lock.
+
+### Security
+
+- Requires `phil/access-links` 0.2.1-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- Requires `phil/calendar-sync` 0.1.3-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- Requires `phil/url` 0.1.2-alpha, which reads a path as a browser opens it, so that `..` and its encodings no longer
+  get past an allowed prefix; earlier versions are no longer accepted.
+
 ## 0.1.1-alpha - 2026-11-25
 
 ### Changed
@@ -14,7 +49,7 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 ### Fixed
 
 - The compiler pass that removes Messenger handlers runs before the one of
-  `symfony/messenger`, which Symfony 8.2.0-RC1 registers in its own bundle at the default priority: the container no
+  `symfony/messenger`, which Symfony 8.2 registers in its own bundle at the default priority: the container no
   longer fails to build with a handler locator that names a removed service.
 
 ## 0.1.0-alpha - 2026-11-24
