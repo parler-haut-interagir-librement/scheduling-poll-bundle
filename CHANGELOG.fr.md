@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b78fe1fca8faa1e0027bcde14379490350e52d8a8404282f1f4c3201c9d96184 -->
+<!-- phil-dev source-sha256=e0ad52c7a7f3856885afebd08c25678ee9596b49e9072e8e85f97799568c39ee -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/scheduling-poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-16
+
+### Modifié
+
+- Exige `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/privacy-bundle` 0.6 et `phil/ux-kit` 0.9, les versions mineures
+  publiées le 2026-12-11, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `symfony/http-foundation`, `symfony/http-kernel`, `symfony/mailer` et `symfony/mime` en 8.2.2 : les versions de
+  sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les
+  avis corrigés : `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726`
+  (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ;
+  `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ; `symfony/mailer` `CVE-2026-149610` et
+  `CVE-2026-151733` ; `symfony/mime` `CVE-2026-149604` (élevé), `CVE-2026-149605` (élevé), `CVE-2026-149606` (élevé),
+  `CVE-2026-149607` et `CVE-2026-149608`.
+- Exige `phil/access-links` 0.2.2-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/calendar-sync` 0.1.5-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/email-address` 0.1.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.2.1-alpha - 2026-12-11
 
