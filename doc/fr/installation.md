@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=23b7385235431dfd5d17cf5c18aadb9100e81f71b16f378a1413c1f67d3fb6ad -->
+<!-- phil-dev source-sha256=7a1a882031ed0858c4ebc0a5cb247ec9cf6f7b3c740a7ae5f71f0870d9872ffb -->
 # Installation
 
 ```sh
@@ -9,7 +9,7 @@ Enregistrez ensuite le bundle dans `config/bundles.php` :
 ```php
 Phil\SchedulingPollBundle\PhilSchedulingPollBundle::class => ['all' => true],
 ```
-Le paquet exige PHP 8.5 ou une version plus récente avec `ext-intl` et `ext-mbstring`, Symfony 8.2 ou une version plus
+Le paquet exige PHP 8.5 ou une version plus récente avec `ext-intl` et `ext-mbstring`, Symfony 8.2.2 ou une version plus
 récente, Doctrine ORM 3.7 et DBAL 4.5, et les composants Messenger, Mailer et Scheduler. Les pages exigent TwigBundle,
 `twig/intl-extra` pour les dates écrites dans la langue de la page, et les recettes du kit PHIL UX.
 
@@ -96,7 +96,7 @@ UX, installées par le Symfony UX Toolkit :
 
 ```sh
 for recipe in table field input native-select button; do
-    php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit
+    php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 Le bundle les nomme d'après le sous-répertoire des composants de la configuration du Toolkit ; `kit_subdirectory` le lui

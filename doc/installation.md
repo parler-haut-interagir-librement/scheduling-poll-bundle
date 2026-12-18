@@ -10,9 +10,9 @@ Then register the bundle in `config/bundles.php`:
 Phil\SchedulingPollBundle\PhilSchedulingPollBundle::class => ['all' => true],
 ```
 
-The package needs PHP 8.5 or later with `ext-intl` and `ext-mbstring`, Symfony 8.2 or later, Doctrine ORM 3.7 and DBAL 4.5, and the
-Messenger, Mailer and Scheduler components. The pages need TwigBundle, `twig/intl-extra` for the dates written in the
-language of the page, and the recipes of the PHIL UX kit.
+The package needs PHP 8.5 or later with `ext-intl` and `ext-mbstring`, Symfony 8.2.2 or later, Doctrine ORM 3.7 and DBAL
+4.5, and the Messenger, Mailer and Scheduler components. The pages need TwigBundle, `twig/intl-extra` for the dates
+written in the language of the page, and the recipes of the PHIL UX kit.
 
 ## The keys and the page of the links
 
@@ -100,7 +100,7 @@ kit, installed by the Symfony UX Toolkit:
 
 ```sh
 for recipe in table field input native-select button; do
-    php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit
+    php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
