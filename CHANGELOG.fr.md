@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3a71cc1eec0c8c2a203796d8da3ebaa50d66dd96a85144f350924796b6e61eaf -->
+<!-- phil-dev source-sha256=f43627a657c6cde01a5f6097f031d8206e12e49c5e45b545f4ed9c04602e56a0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,39 @@
 Tous les changements notables de `phil/scheduling-poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `rate_limit`, la limite de la page publique d'un sondage : 30 personnes par 10 minutes se joignent à un sondage depuis
+  un réseau, activée par défaut. Au-delà, la page répond 429 avec `Retry-After` et garde ce qui a été saisi.
+- La recette de la 0.4, dans `recipe/0.4`.
+
+### Modifié
+
+- Accepte `phil/access-links` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.2.
+- Les dépendances de développement prennent `phil/ux-kit-bundle` 0.11, la version mineure publiée avec elle, et aucune
+  plus ancienne.
+- **Rupture.** `Domain\Contract\RespondentRepository::add()` prend le plus grand nombre de répondants que son sondage peut
+  avoir, et dit si le répondant a été ajouté : un dépôt de l'application compte et écrit d'un seul geste atomique.
+- **Rupture.** Dans l'environnement `prod`, le conteneur d'une application qui sert les pages ne se construit pas tant que
+  la limite compte dans une réserve de cache propre à chaque serveur, ce qu'est `cache.app` par défaut. Nommez une réserve
+  sur un stockage partagé dans `rate_limit.cache_pool`, ou réglez `rate_limit.single_server: true` quand l'application
+  tourne sur un seul serveur.
+- Exige `phil/rate-limit` 0.2, la version mineure qu'ouvre sa branche principale, et aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Sécurité
+
+- La page publique d'un sondage est limitée : quiconque avait son adresse pouvait s'y joindre sans fin, et prendre toutes
+  les places.
+- Des personnes qui se joignent à un sondage au même moment ne dépassent plus `max_respondents` : les places sont comptées
+  de nouveau à l'écriture du répondant, sous un verrou de la ligne du sondage. Qui n'y trouve plus de place est refusé
+  comme avant, et l'invitation créée pour lui est révoquée.
+- Exige au moins `phil/calendar-sync` 0.1.8-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.3.0-alpha - 2026-12-22
 
