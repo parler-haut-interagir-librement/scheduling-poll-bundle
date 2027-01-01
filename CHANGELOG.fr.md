@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e80de55b07813a8d5d08e01366be4cf87e8f13627f9e0b4bb4194f2030cc13a9 -->
+<!-- phil-dev source-sha256=60af7f1cbb3774a0dd78bebf10a163c3decc1e20b2947c55f247f7a0a773a4ee -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `phil/scheduling-poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2027-01-01
+
+### Modifié
+
+- Exige `phil/poll-bundle` 0.6, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.5.0-alpha - 2026-12-29
 
